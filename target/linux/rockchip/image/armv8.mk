@@ -468,12 +468,44 @@ define Device/icore_3568jq
   DEVICE_DTS := icore-3568jq
   UBOOT_DEVICE_NAME := icore-3568jq-rk3568
   DEVICE_PACKAGES := \
+        kmod-gpio-pca953x \
         kmod-can \
         kmod-can-raw \
+        kmod-can-rockchip \
         can-utils \
+        kmod-usb-acm \
+        kmod-usb-serial \
+        kmod-usb-serial-option \
+        kmod-usb-serial-wwan \
         kmod-usb-net \
+        kmod-usb-net-cdc-ether \
         kmod-usb-net-rndis \
-        kmod-gpio-button-hotplug
+        kmod-gpio-button-hotplug \
+        modemmanager \
+        dbus \
+        luci \
+        luci-mod-admin-full \
+        luci-mod-network \
+        rpcd \
+        rpcd-mod-luci \
+        uhttpd \
+        uhttpd-mod-ubus \
+        btop \
+        htop \
+        ethtool \
+        tcpdump \
+        lsof \
+        usbutils \
+        pciutils \
+        strace \
+        picocom \
+        minicom \
+        socat \
+        tmux \
+        i2c-tools \
+        spi-tools \
+        mmc-utils \
+        iperf3
 endef
 TARGET_DEVICES += icore_3568jq
 

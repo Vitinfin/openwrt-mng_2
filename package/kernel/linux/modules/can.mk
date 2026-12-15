@@ -179,20 +179,6 @@ endef
 
 $(eval $(call KernelPackage,can-raw))
 
-define KernelPackage/can-rockchip-canfd
-  SUBMENU:=$(CAN_MENU)
-  TITLE:=Rockchip CANFD controller driver
-  DEPENDS:=@TARGET_rockchip +kmod-can
-  KCONFIG:=CONFIG_CAN_ROCKCHIP_CANFD
-  FILES:=$(LINUX_DIR)/drivers/net/can/rockchip/rockchip_canfd.ko
-  AUTOLOAD:=$(call AutoProbe,rockchip_canfd)
-endef
-
-define KernelPackage/can-rockchip-canfd/description
-  Kernel module for Rockchip CANFD controller (RK3568)
-endef
-
-$(eval $(call KernelPackage,can-rockchip-canfd))
 
 define KernelPackage/can-slcan
   TITLE:=Serial / USB serial CAN Adaptors (slcan)
@@ -340,3 +326,14 @@ define KernelPackage/can-xilinx-can/description
 endef
 
 $(eval $(call KernelPackage,can-xilinx-can))
+define KernelPackage/can-rockchip
+  TITLE:=Rockchip CAN-FD controller
+  KCONFIG:=CONFIG_CAN_ROCKCHIP_CANFD
+  FILES:=$(LINUX_DIR)/drivers/net/can/rockchip/rockchip_canfd.ko
+  AUTOLOAD:=$(call AutoProbe,rockchip_canfd)
+  $(call AddDepends/can)
+endef
+define KernelPackage/can-rockchip/description
+  RK3568 CAN-FD. На ITX это can0, пинcan1 M1.
+endef
+$(eval $(call KernelPackage,can-rockchip))

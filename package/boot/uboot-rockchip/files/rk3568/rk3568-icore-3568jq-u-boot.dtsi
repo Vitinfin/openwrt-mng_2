@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * (C) Copyright 2021 Rockchip Electronics Co., Ltd
+ * (C) Copyright 2023 Akash Gajjar <gajjar04akash@gmail.com>
+ */
+
+#include "rk356x-u-boot.dtsi"
+
+/ {
+	leds {
+		led-0 {
+			default-state = "on";
+		};
+	};
+
+	/* WDI STM6822 на GPIO4_D2. U-Boot переключает уровень каждые hw_margin_ms/4 (100 -> 25 ms).
+	 * timeout-sec — целые секунды для uclass (0 = в логе «0s», не доли; на WDI не влияет).
+	 * always-running: stop() не переводит линию во вход, сторож не гаснет перед Linux. */
+	stm6822 {
+		compatible = "linux,wdt-gpio";
+		gpios = <&gpio4 RK_PD2 GPIO_ACTIVE_HIGH>;
+		hw_algo = "toggle";
+		hw_margin_ms = <100>;
+		always-running;
+		timeout-sec = <0>;
+		bootph-pre-ram;
+		u-boot,autostart;
+	};
+};
+
+&pcie3x2 {
+	pinctrl-0 = <&pcie3x2_reset_h>;
+};
+
+&pinctrl {
+	pcie {
+		pcie3x2_reset_h: pcie3x2-reset-h {
+			rockchip,pins = <2 RK_PD6 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	/* GPIO4_D2_d: до этой настройки сброс SoC держит подтяжку вниз. */
+	external_wdt {
+		external_wdt_wdi_pins: external-wdt-wdi-pins {
+			bootph-pre-ram;
+			rockchip,pins = <4 RK_PD2 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
+
+/* Подтяжка снята. Выходом линию делает gpio_wdt U-Boot и ядра, не этот узел. */
+&gpio4 {
+	bootph-pre-ram;
+	pinctrl-names = "default";
+	pinctrl-0 = <&external_wdt_wdi_pins>;
+};
+
+&sdhci {
+	cap-mmc-highspeed;
+	mmc-hs200-1_8v;
+	mmc-hs400-1_8v;
+	mmc-hs400-enhanced-strobe;
+};
+
+&sfc {
+	flash@0 {
+		bootph-pre-ram;
+		bootph-some-ram;
+	};
+};
+
+&usb_host0_ohci {
+	status = "disabled";
+};

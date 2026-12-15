@@ -300,7 +300,6 @@ $(U-Boot/rk3568/Default)
 NAME:=Firefly iCore-3568JQ
 BUILD_DEVICES:= \
 	icore_3568jq
-UBOOT_CONFIG:=rock-3a-rk3568
 endef
 
 define U-Boot/rock-3b-rk3568
@@ -472,6 +471,15 @@ UBOOT_CUSTOMIZE_CONFIG := \
 UBOOT_MAKE_FLAGS += \
   BL31=$(STAGING_DIR_IMAGE)/$(ATF) \
   $(if $(TPL),ROCKCHIP_TPL=$(STAGING_DIR_IMAGE)/$(TPL))
+  
+define Build/Prepare
+	$(call Build/Prepare/Default)
+	$(CP) ./files/configs/icore-3568jq-rk3568_defconfig $(PKG_BUILD_DIR)/configs/
+	$(CP) ./files/rk3568/rk3568-icore-3568jq.dts \
+		$(PKG_BUILD_DIR)/dts/upstream/src/arm64/rockchip/
+	$(CP) ./files/rk3568/rk3568-icore-3568jq-u-boot.dtsi \
+		$(PKG_BUILD_DIR)/arch/arm/dts/
+endef
 
 define Build/InstallDev
 	$(INSTALL_DIR) $(STAGING_DIR_IMAGE)
