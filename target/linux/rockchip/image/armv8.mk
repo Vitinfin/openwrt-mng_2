@@ -505,7 +505,10 @@ define Device/icore_3568jq
         i2c-tools \
         spi-tools \
         mmc-utils \
-        iperf3
+        iperf3 \
+        gpsd \
+        gpsd-clients \
+        libgps
 endef
 TARGET_DEVICES += icore_3568jq
 
